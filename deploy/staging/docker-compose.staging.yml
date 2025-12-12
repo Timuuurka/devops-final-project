@@ -1,0 +1,15 @@
+services:
+  web:
+    image: ${IMAGE}
+    container_name: devops-final-staging
+    ports:
+      - "8081:5000"
+    environment:
+      - APP_NAME=${APP_NAME}
+      - APP_ENV=${APP_ENV}
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:5000/health')\""]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: always
